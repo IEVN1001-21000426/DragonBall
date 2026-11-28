@@ -1,0 +1,147 @@
+<!-- Encabezado de la sección -->
+<section class="titulo">
+
+  <h2>Transformaciones de Dragon Ball</h2>
+
+  <p>
+    Descubre las diferentes transformaciones
+    y niveles de poder de los personajes
+    del universo Dragon Ball.
+  </p>
+
+</section>
+
+<!-- Buscador de transformaciones -->
+<div class="buscador">
+
+  <input
+    type="text"
+    placeholder="Buscar transformación, ejemplo: Goku"
+    [(ngModel)]="nombreBusqueda"
+    (input)="buscarTransformaciones()"
+    [disabled]="cargando()"
+    aria-label="Nombre de la transformación"
+  >
+
+  <button
+    type="button"
+    class="boton-limpiar"
+    (click)="limpiarBusqueda()"
+    [disabled]="cargando()">
+
+    Limpiar
+
+  </button>
+
+</div>
+
+<!-- Mensaje de carga -->
+@if (cargando()) {
+
+  <div class="mensaje">
+
+    <p>Cargando transformaciones...</p>
+
+  </div>
+
+}
+
+<!-- Mensaje de error -->
+@if (mensajeError()) {
+
+  <div class="mensaje error">
+
+    <p>{{ mensajeError() }}</p>
+
+    <button (click)="cargarTransformaciones()">
+
+      Reintentar
+
+    </button>
+
+  </div>
+
+}
+
+<!-- Listado de transformaciones -->
+@if (!cargando() && !mensajeError()) {
+
+  <!-- Cantidad de resultados -->
+  <div class="resultados">
+
+    <p>
+
+      Transformaciones registradas:
+      {{ transformaciones().length }}
+
+    </p>
+
+    <p>
+
+      Resultados encontrados:
+      {{ transformacionesFiltradas().length }}
+
+    </p>
+
+  </div>
+
+  <!-- Contenedor de tarjetas -->
+  <section class="contenedor-transformaciones">
+
+    @for (
+      transformacion of transformacionesFiltradas();
+      track transformacion.id
+    ) {
+
+      <article class="tarjeta">
+
+        <!-- Imagen de la transformación -->
+        <div class="imagen-transformacion">
+
+          <img
+            [src]="transformacion.image"
+            [alt]="transformacion.name"
+          >
+
+        </div>
+
+        <!-- Información de la transformación -->
+        <div class="informacion">
+
+          <h2>{{ transformacion.name }}</h2>
+
+          <p class="nivel-poder">
+
+            Nivel de poder
+
+          </p>
+
+          <p class="ki">
+
+            {{ transformacion.ki }}
+
+          </p>
+
+        </div>
+
+      </article>
+
+    } @empty {
+
+      <div class="mensaje">
+
+        <p>No se encontraron transformaciones.</p>
+
+        <button (click)="limpiarBusqueda()">
+
+          Mostrar todas
+
+        </button>
+
+      </div>
+
+    }
+
+  </section>
+
+}

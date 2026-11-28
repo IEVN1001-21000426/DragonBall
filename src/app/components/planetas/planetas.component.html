@@ -1,0 +1,224 @@
+<!-- Encabezado de la sección -->
+<section class="titulo">
+
+  <h2>Planetas de Dragon Ball</h2>
+
+  <p>
+    Explora los diferentes mundos que forman parte
+    del universo Dragon Ball.
+  </p>
+
+</section>
+
+<!-- Buscador de planetas -->
+<form class="buscador" (ngSubmit)="buscarPlanetas()">
+
+  <input
+    type="text"
+    name="nombre"
+    placeholder="Buscar planeta, ejemplo: Namek"
+    [(ngModel)]="nombreBusqueda"
+    [disabled]="cargando()"
+    aria-label="Nombre del planeta"
+  >
+
+  <button type="submit" [disabled]="cargando()">
+
+    Buscar
+
+  </button>
+
+  <button
+    type="button"
+    class="boton-limpiar"
+    (click)="limpiarBusqueda()"
+    [disabled]="cargando()">
+
+    Limpiar
+
+  </button>
+
+</form>
+
+<!-- Filtro por estado -->
+<div class="filtros">
+
+  <label for="estado">
+
+    Estado del planeta:
+
+  </label>
+
+  <select
+    id="estado"
+    [(ngModel)]="estadoSeleccionado"
+    (ngModelChange)="filtrarPlanetas()"
+    [disabled]="cargando()">
+
+    <option value="todos">
+
+      Todos los planetas
+
+    </option>
+
+    <option value="destruidos">
+
+      Planetas destruidos
+
+    </option>
+
+    <option value="no-destruidos">
+
+      Planetas no destruidos
+
+    </option>
+
+  </select>
+
+</div>
+
+<!-- Mensaje de carga -->
+@if (cargando()) {
+
+  <p class="mensaje">
+
+    Cargando planetas...
+
+  </p>
+
+}
+
+<!-- Mensaje de error -->
+@if (mensajeError()) {
+
+  <div class="mensaje error">
+
+    <p>{{ mensajeError() }}</p>
+
+    <button (click)="limpiarBusqueda()">
+
+      Volver a cargar
+
+    </button>
+
+  </div>
+
+}
+
+<!-- Listado de planetas -->
+@if (!cargando() && !mensajeError()) {
+
+  @if (modoBusqueda()) {
+
+    <p class="resultados">
+
+      Resultados encontrados: {{ planetas().length }}
+
+    </p>
+
+  }
+
+  <section class="contenedor-planetas">
+
+    @for (planeta of planetas(); track planeta.id) {
+
+      <article class="tarjeta">
+
+        <!-- Imagen del planeta -->
+        <div class="imagen-planeta">
+
+          <img
+            [src]="planeta.image"
+            [alt]="planeta.name"
+          >
+
+        </div>
+
+        <!-- Información del planeta -->
+        <div class="informacion">
+
+          <h2>{{ planeta.name }}</h2>
+
+          <!-- Estado del planeta -->
+          @if (planeta.isDestroyed) {
+
+            <span class="estado destruido">
+
+              Destruido
+
+            </span>
+
+          } @else {
+
+            <span class="estado existente">
+
+              No destruido
+
+            </span>
+
+          }
+
+          <!-- Descripción corta -->
+          <p class="descripcion">
+
+            {{ planeta.description }}
+
+          </p>
+
+          <!-- Botón de detalles -->
+          <a
+            class="boton-detalles"
+            [routerLink]="['/planetas', planeta.id]">
+
+            Ver detalles
+
+          </a>
+
+        </div>
+
+      </article>
+
+    } @empty {
+
+      <p class="mensaje">
+
+        No se encontraron planetas.
+
+      </p>
+
+    }
+
+  </section>
+
+}
+
+<!-- Paginación -->
+@if (!modoBusqueda() && !mensajeError()) {
+
+  <div class="paginacion">
+
+    <button
+      (click)="paginaAnterior()"
+      [disabled]="paginaActual() === 1 || cargando()">
+
+      Anterior
+
+    </button>
+
+    <span>
+
+      Página {{ paginaActual() }} de {{ totalPaginas() }}
+
+    </span>
+
+    <button
+      (click)="siguientePagina()"
+      [disabled]="paginaActual() >= totalPaginas() || cargando()">
+
+      Siguiente
+
+    </button>
+
+  </div>
+
+}

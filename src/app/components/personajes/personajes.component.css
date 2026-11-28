@@ -1,0 +1,168 @@
+/* Encabezado de la sección */
+.titulo {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.titulo h2 {
+  font-size: 35px;
+  color: #ffb300;
+}
+
+.titulo p {
+  color: #ccc;
+}
+
+/* Buscador de personajes */
+.buscador {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.buscador input {
+  width: 400px;
+  max-width: 100%;
+  padding: 12px;
+  border: 2px solid #f57c00;
+  border-radius: 8px;
+  background-color: #292929;
+  color: white;
+  font-size: 16px;
+}
+
+.buscador input:focus {
+  outline: 2px solid #ffb300;
+}
+
+.boton-limpiar {
+  background-color: #555;
+}
+
+/* Distribución de las tarjetas */
+.contenedor-personajes {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill, minmax(min(240px, 100%), 1fr)
+  );
+  gap: 25px;
+}
+
+/* Tarjeta individual */
+.tarjeta {
+  background-color: #292929;
+  border: 2px solid #f57c00;
+  border-radius: 15px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s;
+}
+
+/* Efecto al pasar el mouse */
+.tarjeta:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 15px #f57c0066;
+}
+
+/* Fondo de la imagen */
+.imagen-personaje {
+  height: 320px;
+  padding: 20px;
+  background: radial-gradient(
+    circle, #fff3c4, #d18a2e
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Imagen del personaje */
+.imagen-personaje img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s;
+}
+
+/* Animación de la imagen */
+.tarjeta:hover img {
+  transform: scale(1.07);
+}
+
+/* Información del personaje */
+.informacion {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.informacion h2 {
+  color: #ffb300;
+  font-size: 27px;
+  margin: 0 0 10px;
+}
+
+.informacion p {
+  color: #eee;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.informacion strong {
+  color: #ffb300;
+}
+
+.informacion .raza {
+  color: #ccc;
+  margin-bottom: 15px;
+}
+
+/* Botón de detalles */
+.boton-detalles {
+  display: block;
+  text-align: center;
+  background-color: #f57c00;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: auto;
+}
+
+.boton-detalles:hover {
+  background-color: #e65100;
+}
+
+/* Mensajes del sistema */
+.mensaje {
+  text-align: center;
+  padding: 30px;
+  grid-column: 1 / -1;
+}
+
+.error {
+  color: #ff7777;
+}
+
+.resultados {
+  color: #ffb300;
+}
+
+/* Paginación */
+.paginacion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.paginacion span {
+  font-weight: bold;
+}

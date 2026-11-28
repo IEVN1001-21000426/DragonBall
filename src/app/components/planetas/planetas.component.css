@@ -1,0 +1,198 @@
+/* Encabezado de la sección */
+.titulo {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.titulo h2 {
+  font-size: 35px;
+  color: #ffb300;
+}
+
+.titulo p {
+  color: #ccc;
+}
+
+/* Buscador */
+.buscador {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.buscador input {
+  width: 400px;
+  max-width: 100%;
+  padding: 12px;
+  border: 2px solid #f57c00;
+  border-radius: 8px;
+  background-color: #292929;
+  color: white;
+  font-size: 16px;
+}
+
+.boton-limpiar {
+  background-color: #555;
+}
+
+/* Filtro por estado */
+.filtros {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.filtros label {
+  color: #ffb300;
+  font-weight: bold;
+}
+
+.filtros select {
+  background-color: #292929;
+  color: white;
+  border: 2px solid #f57c00;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 15px;
+}
+
+/* Distribución de los planetas */
+.contenedor-planetas {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill, minmax(min(290px, 100%), 1fr)
+  );
+  gap: 25px;
+}
+
+/* Tarjetas */
+.tarjeta {
+  background-color: #292929;
+  border: 2px solid #f57c00;
+  border-radius: 15px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 15px #f57c0066;
+}
+
+/* Imagen del planeta */
+.imagen-planeta {
+  height: 230px;
+  overflow: hidden;
+  background-color: #111;
+}
+
+.imagen-planeta img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.tarjeta:hover img {
+  transform: scale(1.07);
+}
+
+/* Información del planeta */
+.informacion {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.informacion h2 {
+  color: #ffb300;
+  font-size: 27px;
+  margin: 0 0 15px;
+}
+
+/* Etiqueta del estado */
+.estado {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* Planeta destruido */
+.destruido {
+  background-color: #8b2020;
+  color: #fff;
+}
+
+/* Planeta no destruido */
+.existente {
+  background-color: #246b36;
+  color: #fff;
+}
+
+/* Limitamos la descripción a cuatro líneas */
+.descripcion {
+  color: #ddd;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+/* Botón de detalles */
+.boton-detalles {
+  display: block;
+  text-align: center;
+  background-color: #f57c00;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: auto;
+}
+
+.boton-detalles:hover {
+  background-color: #e65100;
+}
+
+/* Mensajes del sistema */
+.mensaje {
+  text-align: center;
+  padding: 30px;
+  grid-column: 1 / -1;
+}
+
+.error {
+  color: #ff7777;
+}
+
+.resultados {
+  color: #ffb300;
+}
+
+/* Paginación */
+.paginacion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.paginacion span {
+  font-weight: bold;
+}

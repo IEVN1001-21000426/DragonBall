@@ -1,0 +1,172 @@
+<!-- Botón para regresar -->
+<a class="boton-regresar" routerLink="/planetas">
+
+  ← Regresar a planetas
+
+</a>
+
+<!-- Mensaje de carga -->
+@if (cargando()) {
+
+  <p class="mensaje">
+
+    Cargando información del planeta...
+
+  </p>
+
+}
+
+<!-- Mensaje de error -->
+@if (mensajeError()) {
+
+  <div class="mensaje error">
+
+    <p>{{ mensajeError() }}</p>
+
+    @if (idPlaneta > 0 && idPlaneta % 1 === 0) {
+
+      <button (click)="cargarPlaneta()">
+
+        Reintentar
+
+      </button>
+
+    }
+
+  </div>
+
+}
+
+<!-- Información del planeta -->
+@if (!cargando() && !mensajeError()) {
+
+  @if (planeta(); as datos) {
+
+    <section class="detalle-planeta">
+
+      <!-- Imagen principal -->
+      <div class="imagen-principal">
+
+        <img
+          [src]="datos.image"
+          [alt]="datos.name"
+        >
+
+      </div>
+
+      <!-- Información principal -->
+      <div class="informacion">
+
+        <h1>{{ datos.name }}</h1>
+
+        <!-- Estado del planeta -->
+        @if (datos.isDestroyed) {
+
+          <span class="estado destruido">
+
+            Planeta destruido
+
+          </span>
+
+        } @else {
+
+          <span class="estado existente">
+
+            Planeta no destruido
+
+          </span>
+
+        }
+
+        <h2>Descripción</h2>
+
+        <p class="descripcion">
+
+          {{ datos.description }}
+
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- Personajes asociados al planeta -->
+    <section class="seccion">
+
+      <h2>Personajes asociados al planeta</h2>
+
+      <p>
+
+        Personajes registrados:
+        {{ datos.characters?.length ?? 0 }}
+
+      </p>
+
+      <div class="contenedor-personajes">
+
+        @for (
+          personaje of datos.characters ?? [];
+          track personaje.id
+        ) {
+
+          <article class="tarjeta">
+
+            <!-- Imagen del personaje -->
+            <div class="imagen-personaje">
+
+              <img
+                [src]="personaje.image"
+                [alt]="personaje.name"
+              >
+
+            </div>
+
+            <!-- Información del personaje -->
+            <div class="informacion-personaje">
+
+              <h3>{{ personaje.name }}</h3>
+
+              <p>
+
+                <strong>Raza:</strong>
+                {{ personaje.race }}
+
+              </p>
+
+              <p>
+
+                <strong>Ki base:</strong>
+                {{ personaje.ki }}
+
+              </p>
+
+              <a
+                class="boton-detalles"
+                [routerLink]="['/personajes', personaje.id]">
+
+                Ver personaje
+
+              </a>
+
+            </div>
+
+          </article>
+
+        } @empty {
+
+          <p class="mensaje">
+
+            No hay personajes asociados a este
+            planeta en la API.
+
+          </p>
+
+        }
+
+      </div>
+
+    </section>
+
+  }
+
+}

@@ -1,0 +1,188 @@
+<!-- Encabezado de la sección -->
+<section class="titulo">
+
+  <h2>Personajes de Dragon Ball</h2>
+
+  <p>
+    Conoce a los guerreros, villanos y personajes
+    del universo Dragon Ball.
+  </p>
+
+</section>
+
+<!-- Buscador de personajes -->
+<form class="buscador" (ngSubmit)="buscarPersonajes()">
+
+  <input
+    type="text"
+    name="nombre"
+    placeholder="Buscar personaje, ejemplo: Goku"
+    [(ngModel)]="nombreBusqueda"
+    [disabled]="cargando()"
+    aria-label="Nombre del personaje"
+  >
+
+  <button type="submit" [disabled]="cargando()">
+
+    Buscar
+
+  </button>
+
+  <button
+    type="button"
+    class="boton-limpiar"
+    (click)="limpiarBusqueda()"
+    [disabled]="cargando()">
+
+    Limpiar
+
+  </button>
+
+</form>
+
+<!-- Mensaje de carga -->
+@if (cargando()) {
+
+  <div class="mensaje">
+
+    <p>Cargando personajes...</p>
+
+  </div>
+
+}
+
+<!-- Mensaje de error -->
+@if (mensajeError()) {
+
+  <div class="mensaje error">
+
+    <p>{{ mensajeError() }}</p>
+
+    <button (click)="reintentar()">
+
+      Reintentar
+
+    </button>
+
+  </div>
+
+}
+
+<!-- Mostrar los personajes -->
+@if (!cargando() && !mensajeError()) {
+
+  @if (modoBusqueda()) {
+
+    <p class="resultados">
+
+      Resultados encontrados: {{ personajes().length }}
+
+    </p>
+
+  }
+
+  <section class="contenedor-personajes">
+
+    @for (personaje of personajes(); track personaje.id) {
+
+      <article class="tarjeta">
+
+        <!-- Imagen del personaje -->
+        <div class="imagen-personaje">
+
+          <img
+            [src]="personaje.image"
+            [alt]="personaje.name"
+          >
+
+        </div>
+
+        <!-- Información del personaje -->
+        <div class="informacion">
+
+          <h2>{{ personaje.name }}</h2>
+
+          <p class="raza">
+
+            {{ personaje.race }} - {{ personaje.gender }}
+
+          </p>
+
+          <p>
+
+            <strong>Ki base:</strong>
+            {{ personaje.ki }}
+
+          </p>
+
+          <p>
+
+            <strong>Ki máximo:</strong>
+            {{ personaje.maxKi }}
+
+          </p>
+
+          <p>
+
+            <strong>Afiliación:</strong>
+            {{ personaje.affiliation }}
+
+          </p>
+
+          <!-- Botón para consultar detalles -->
+          <a
+            class="boton-detalles"
+            [routerLink]="['/personajes', personaje.id]">
+
+            Ver detalles
+
+          </a>
+
+        </div>
+
+      </article>
+
+    } @empty {
+
+      <div class="mensaje">
+
+        <p>No se encontraron personajes.</p>
+
+      </div>
+
+    }
+
+  </section>
+
+}
+
+<!-- Paginación -->
+@if (!modoBusqueda() && !mensajeError()) {
+
+  <div class="paginacion">
+
+    <button
+      (click)="paginaAnterior()"
+      [disabled]="paginaActual() === 1 || cargando()">
+
+      Anterior
+
+    </button>
+
+    <span>
+
+      Página {{ paginaActual() }} de {{ totalPaginas() }}
+
+    </span>
+
+    <button
+      (click)="siguientePagina()"
+      [disabled]="paginaActual() >= totalPaginas() || cargando()">
+
+      Siguiente
+
+    </button>
+
+  </div>
+
+}

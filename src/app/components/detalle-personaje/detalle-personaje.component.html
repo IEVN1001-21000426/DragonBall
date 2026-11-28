@@ -1,0 +1,212 @@
+<!-- Regresar al listado -->
+<a class="boton-regresar" routerLink="/personajes">
+
+  ← Regresar a personajes
+
+</a>
+
+<!-- Mensaje de carga -->
+@if (cargando()) {
+
+  <p class="mensaje">
+
+    Cargando información del personaje...
+
+  </p>
+
+}
+
+<!-- Mensaje de error -->
+@if (mensajeError()) {
+
+  <div class="mensaje error">
+
+    <p>{{ mensajeError() }}</p>
+
+    @if (idPersonaje > 0) {
+
+      <button (click)="cargarPersonaje()">
+
+        Reintentar
+
+      </button>
+
+    }
+
+  </div>
+
+}
+
+<!-- Información del personaje -->
+@if (!cargando() && !mensajeError()) {
+
+  @if (personaje(); as datos) {
+
+    <section class="detalle-personaje">
+
+      <!-- Imagen principal -->
+      <div class="imagen-principal">
+
+        <img
+          [src]="datos.image"
+          [alt]="datos.name"
+        >
+
+      </div>
+
+      <!-- Información principal -->
+      <div class="informacion">
+
+        <h1>{{ datos.name }}</h1>
+
+        <p>
+
+          <strong>Raza:</strong>
+          {{ datos.race }}
+
+        </p>
+
+        <p>
+
+          <strong>Género:</strong>
+          {{ datos.gender }}
+
+        </p>
+
+        <p>
+
+          <strong>Ki base:</strong>
+          {{ datos.ki }}
+
+        </p>
+
+        <p>
+
+          <strong>Ki máximo:</strong>
+          {{ datos.maxKi }}
+
+        </p>
+
+        <p>
+
+          <strong>Afiliación:</strong>
+          {{ datos.affiliation }}
+
+        </p>
+
+        <h2>Descripción</h2>
+
+        <p class="descripcion">
+
+          {{ datos.description }}
+
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- Planeta de origen -->
+    <section class="seccion">
+
+      <h2>Planeta de origen</h2>
+
+      @if (datos.originPlanet; as planeta) {
+
+        <article class="planeta">
+
+          <img
+            [src]="planeta.image"
+            [alt]="planeta.name"
+          >
+
+          <div class="informacion-planeta">
+
+            <h2>{{ planeta.name }}</h2>
+
+            <p>
+
+              <strong>Estado:</strong>
+
+              {{ planeta.isDestroyed ? 'Destruido' : 'No destruido' }}
+
+            </p>
+
+            <p>{{ planeta.description }}</p>
+
+            <a
+              class="boton-regresar"
+              [routerLink]="['/planetas', planeta.id]">
+
+              Ver planeta
+
+            </a>
+
+          </div>
+
+        </article>
+
+      } @else {
+
+        <p>No hay información del planeta.</p>
+
+      }
+
+    </section>
+
+    <!-- Transformaciones del personaje -->
+    <section class="seccion">
+
+      <h2>Transformaciones</h2>
+
+      <div class="transformaciones">
+
+        @for (
+          transformacion of datos.transformations ?? [];
+          track transformacion.id
+        ) {
+
+          <article class="tarjeta-transformacion">
+
+            <div class="imagen-transformacion">
+
+              <img
+                [src]="transformacion.image"
+                [alt]="transformacion.name"
+              >
+
+            </div>
+
+            <div class="informacion-transformacion">
+
+              <h3>{{ transformacion.name }}</h3>
+
+              <p>
+
+                <strong>Ki:</strong>
+                {{ transformacion.ki }}
+
+              </p>
+
+            </div>
+
+          </article>
+
+        } @empty {
+
+          <p>
+
+            Este personaje no tiene transformaciones
+            registradas en la API.
+
+          </p>
+
+        }
+
+      </div>
+
+    </section>
+
+  }
+
+}

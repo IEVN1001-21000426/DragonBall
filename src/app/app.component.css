@@ -1,0 +1,65 @@
+/* Encabezado principal */
+.encabezado {
+  background: linear-gradient(135deg, #ff9800, #e65100);
+  text-align: center;
+  padding: 30px 15px;
+  border-bottom: 4px solid #ffcc00;
+}
+
+.encabezado h1 {
+  margin: 0;
+  font-size: 45px;
+  color: white;
+  text-shadow: 3px 3px #222;
+}
+
+.encabezado p {
+  color: white;
+  margin-bottom: 0;
+}
+
+/* Menú de navegación */
+.menu {
+  background-color: #111;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 15px;
+}
+
+/* Enlaces del menú */
+.menu a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 10px 15px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+/* Efecto al pasar el mouse */
+.menu a:hover {
+  background-color: #e65100;
+}
+
+/* Página seleccionada */
+.menu a.activo {
+  background-color: #f57c00;
+}
+
+/* Contenido principal */
+.contenido {
+  min-height: 65vh;
+  max-width: 1400px;
+  margin: auto;
+  padding: 25px;
+}
+
+/* Pie de página */
+footer {
+  background-color: #111;
+  color: #ccc;
+  padding: 20px;
+  text-align: center;
+}

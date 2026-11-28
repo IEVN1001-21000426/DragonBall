@@ -1,0 +1,171 @@
+/* Encabezado de la sección */
+.titulo {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.titulo h2 {
+  font-size: 35px;
+  color: #ffb300;
+}
+
+.titulo p {
+  color: #ccc;
+  line-height: 1.6;
+}
+
+/* Buscador de transformaciones */
+.buscador {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.buscador input {
+  width: 450px;
+  max-width: 100%;
+  padding: 12px;
+  border: 2px solid #f57c00;
+  border-radius: 8px;
+  background-color: #292929;
+  color: white;
+  font-size: 16px;
+}
+
+.buscador input:focus {
+  outline: 2px solid #ffb300;
+}
+
+/* Botón para limpiar */
+.boton-limpiar {
+  background-color: #555;
+}
+
+/* Cantidad de resultados */
+.resultados {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  color: #ffb300;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+/* Distribución de las tarjetas */
+.contenedor-transformaciones {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill, minmax(min(240px, 100%), 1fr)
+  );
+  gap: 25px;
+}
+
+/* Tarjeta individual */
+.tarjeta {
+  background-color: #292929;
+  border: 2px solid #f57c00;
+  border-radius: 15px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s;
+}
+
+/* Efecto al pasar el mouse */
+.tarjeta:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px #f57c0088;
+}
+
+/* Contenedor de la imagen */
+.imagen-transformacion {
+  height: 350px;
+  padding: 20px;
+  background: radial-gradient(
+    circle, #fff8c4, #d18a2e
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Imagen de la transformación */
+.imagen-transformacion img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s;
+}
+
+/* Animación de la imagen */
+.tarjeta:hover img {
+  transform: scale(1.08);
+}
+
+/* Información de la transformación */
+.informacion {
+  padding: 20px;
+  text-align: center;
+  flex: 1;
+}
+
+.informacion h2 {
+  color: #ffb300;
+  font-size: 23px;
+  margin-top: 0;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+
+/* Texto del nivel de poder */
+.nivel-poder {
+  color: #ccc;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+/* Cantidad de Ki */
+.ki {
+  background-color: #111;
+  color: #ffcc00;
+  border: 1px solid #f57c00;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 20px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+/* Mensajes del sistema */
+.mensaje {
+  text-align: center;
+  padding: 30px;
+  grid-column: 1 / -1;
+}
+
+.error {
+  color: #ff7777;
+}
+
+/* Diseño adaptable a celulares */
+@media (max-width: 600px) {
+
+  .titulo h2 {
+    font-size: 28px;
+  }
+
+  .imagen-transformacion {
+    height: 300px;
+  }
+
+  .resultados {
+    justify-content: center;
+    text-align: center;
+    gap: 0;
+  }
+
+}
